@@ -93,7 +93,210 @@ li .t span{color:var(--mut);font-size:.92rem}
 var words=[],idx=0,runId=0,playing=false,lock=null;
 var $=function(i){return document.getElementById(i)};
 function nid(){return 'w'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
-function load(){try{var s=localStorage.getItem('lugat-words');if(s)words=JSON.parse(s)||[]}catch(e){}words.forEach(function(w){if(!w.id)w.id=nid()})}
+var SEED=`bite, bit|газидан
+bleed, bled|хун рафтан
+blow, blew|дам кардан, вазидан
+break, broke|шикастан
+bring, brought|овардан
+build, built|сохтан
+burn, burnt|сӯхтан, сӯзондан
+buy, bought|харидан
+catch, caught|гирифтан
+choose, chose|интихоб кардан
+come, came|омадан
+cost, cost|арзидан
+cut, cut|буридан
+do, did|кардан
+draw, drew|расм кашидан
+dream, dreamt|орзу кардан
+drink, drank|нӯшидан
+drive, drove|рондан
+eat, ate|хӯрдан
+fall, fell|афтидан
+feed, fed|хӯронидан
+feel, felt|ҳис кардан
+fight, fought|ҷанг кардан
+find, found|ёфтан
+fly, flew|парвоз кардан
+forget, forgot|фаромӯш кардан
+forgive, forgave|бахшидан
+get, got|гирифтан
+give, gave|додан
+go, went|рафтан
+grow, grew|калон шудан, рӯидан
+have, had|доштан
+hear, heard|шунидан
+hurt, hurt|захмӣ кардан
+keep, kept|нигоҳ доштан
+kneel, knelt|ба зону задан
+know, knew|донистан
+learn, learnt|омӯхтан
+leave, left|тарк кардан
+lend, lent|қарз додан
+let, let|иҷозат додан
+lie, lay, lied|хобидан / дурӯғ гуфтан
+lose, lost|гум кардан, аз даст додан
+make, made|сохтан
+take, took|гирифтан
+teach, taught|таълим додан
+tear, tore|даронидан
+tell, told|нақл кардан, гуфтан
+think, thought|фикр кардан
+throw, threw|партофтан
+understand, understood|фаҳмидан
+wake, woke|бедор шудан
+wear, wore|пӯшидан
+win, won|ғалаба кардан
+write, wrote|навиштан
+during|дар давоми
+student years|солҳои донишҷӯӣ
+talk|суҳбат кардан
+a cinema|кинотеатр
+graduate|хатм кардан
+a college|коллеҷ
+a shopping center|маркази савдо
+a sandwich|сэндвич
+the lunchtime|вақти нисфирӯзӣ
+pass (an exam)|супоридан (имтиҳон)
+an exam|имтиҳон
+go to bed|хоб рафтан
+about loss|дар бораи аз даст додан (ғам)
+a great time|вақти хеле хуб
+the truth|ҳақиқат
+left job|корро тарк кард
+a few times|якчанд маротиба
+some things|якчанд чиз
+a heart|қалб, дил
+realize|дарк кардан
+important|муҳим
+all day|тамоми рӯз
+a relationship|робита
+no choice|интихоб нест
+at all|тамоман
+a piece of good advice|тавсияи хуб
+the happiest person|хушбахттарин инсон
+in the world|дар дунё
+a river|дарё
+paint|ранг кардан
+a letter|нома
+to swing|ба арғунчоқ савор шудан
+a swing|арғунчоқ
+the birds|паррандаҳо
+discuss|муҳокима кардан
+explain|фаҳмонидан
+run away|гурехтан
+that’s why|аз ин хотир
+last project|лоиҳаи охирон
+to find|ёфтан
+repair|таъмир кардан
+a butterfly|шапалак, парвона
+a bath|ванна
+riding|аспсаворӣ
+different|гуногун
+not the way|чунин нест
+describe|тасвир кардан
+provide|таъмин кардан
+kindly|меҳрубонона
+accept|қабул кардан
+an invitation|даъватнома
+special|махсус
+enough|ба андозаи кофӣ
+an opportunity|имконият
+take care|нигоҳубин кардан
+both|ҳарду
+walk|сайр кардан
+clean|тоза кардан
+a phone|телефон
+a problem|мушкилот
+a meeting|маҷлис
+arrive|расидан
+have to|лозим шудан
+a wedding|тӯй
+besides|ба ҷуз ин ки, ғайр аз
+be invited|даъват шудан
+rely on|такя кардан (ба)
+let down|ноумед кардан
+once|як маротиба
+so rude|беҳад дағалона
+change|иваз кардан
+attitude|муносибат
+to be honest|рости гап
+no desire|хоҳиш надоштан
+work out|тамрин кардан
+another chance|фурсати дигар
+absolutely|комилан
+while|дар ҳоле ки
+prepare|омодагӣ дидан
+the rain|борон
+a market|бозор
+a seller|фурӯшанда
+to shout|фарёд задан
+a price|нарх
+a smell|бӯй
+to fill the air|ҳаворо пур кардан
+nearby|наздик
+to cry|гиря кардан
+to look for|ҷустуҷӯ кардан
+a crowd|серодам
+to gather|ҷамъ шудан
+to call (the police)|занг задан
+to search|ҷустуҷӯ кардан
+everywhere|дар ҳама ҷо
+to hug|ба оғӯш гирифтан
+tightly|сахт
+to show the way|роҳ нишон додан
+for a minute|барои як дақиқа
+a language|забон
+Japanese|забони ҷопонӣ
+a friend|дӯст
+the salsa|сальса
+in the evening|шомгоҳ, бегоҳ
+to call|занг задан
+to answer|ҷавоб додан
+a question|савол
+next week|ҳафтаи оянда
+twice a week|ду маротиба дар як ҳафта
+a fitness club|клуби фитнес
+tomorrow|пагоҳ
+from the inside|аз дарун
+tonight|имшаб
+alone|танҳо
+young|ҷавон
+guitar|гитара
+Chinese|забони хитоӣ
+difficult|душвор
+a star|ситора
+from here|аз ин ҷо
+Spanish|забони испанӣ
+under|зери
+the plates|табақҳо
+a cupboard|ҷевон
+in the fridge|дар яхдон
+a second|сония
+in the bottle|дар шиша
+a cloud|абр
+in the sky|дар осмон
+a dishwasher|мошини зарфшӯӣ
+a washing machine|мошини ҷомашӯӣ
+an oven|танӯр, духовка
+a fridge|яхдон
+a yard|ҳавлӣ
+an armchair|курсӣ
+a table|миз
+a wardrobe|ҷевони либос
+a desk|миз
+a bookcase|ҷевони китоб
+a chair|курсӣ
+a floor|фарш
+a window|тиреза`.split('\n');
+function seed(){
+  var f='';try{f=localStorage.getItem('lugat-seed1')}catch(e){}
+  if(f)return;
+  var have={};words.forEach(function(w){have[w.en.toLowerCase()]=1});
+  SEED.forEach(function(l){var p=l.indexOf('|');var e=l.slice(0,p).trim(),t=l.slice(p+1).trim();if(e&&!have[e.toLowerCase()]){have[e.toLowerCase()]=1;words.push({id:nid(),en:e,tj:t})}});
+  save();try{localStorage.setItem('lugat-seed1','1')}catch(e){}
+}
+function load(){try{var s=localStorage.getItem('lugat-words');if(s)words=JSON.parse(s)||[]}catch(e){}words.forEach(function(w){if(!w.id)w.id=nid()});seed()}
 function save(){try{localStorage.setItem('lugat-words',JSON.stringify(words))}catch(e){}}
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function render(){
@@ -227,3 +430,4 @@ load();render();openDB().then(listKeys).then(render);
 </script>
 </body>
 </html>
+
