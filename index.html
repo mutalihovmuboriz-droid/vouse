@@ -1,483 +1,229 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tg">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Diet Soda | Pure Zero Refreshment</title>
-<meta name="description" content="Experience the crisp, clean taste of Diet Soda. Zero sugar, zero compromise.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=Inter:wght@400;500&family=Manrope:wght@400;700&family=Galada&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Лӯғати овозӣ</title>
 <style>
-:root{--bg-color:#0a0a0a;--text-color:#fff;--accent-color:#fff;--muted-color:rgba(255,255,255,.7);--glass-bg:rgba(255,255,255,.05);--glass-border:rgba(255,255,255,.1);--font-main:'Inter',sans-serif;--font-heading:'Galada',cursive;--bg-inner:#0b8a78;--bg-mid:#044e3b;--bg-outer:#011411}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:radial-gradient(circle at center,var(--bg-inner) 0%,var(--bg-mid) 50%,var(--bg-outer) 100%);color:var(--text-color);font-family:var(--font-main);overflow:hidden;height:100vh;transition:background 1.2s cubic-bezier(.4,0,.2,1)}
-body.blue-theme{--bg-inner:#0b4f8a;--bg-mid:#04294e;--bg-outer:#010c14}
-
-#bubbles-container{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
-.bubble-img{position:absolute;pointer-events:none}
-@keyframes floatUpImg{0%{transform:translateY(0) translateX(0) rotate(0);opacity:0}10%{opacity:.4}90%{opacity:.4}100%{transform:translateY(-110vh) translateX(30px) rotate(360deg);opacity:0}}
-
-.header{display:flex;justify-content:space-between;align-items:center;padding:2rem 4%;position:fixed;top:0;width:100%;z-index:100}
-.logo{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:1.2rem;font-family:var(--font-heading)}
-.nav{display:flex;gap:.5rem;background:var(--glass-bg);padding:.4rem;border-radius:100px;border:1px solid var(--glass-border)}
-.nav.glass{position:relative;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);box-shadow:0 8px 32px rgba(0,0,0,.1),inset 0 0 0 1px rgba(255,255,255,.1);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
-.nav-item{font-family:'Manrope',sans-serif;color:var(--muted-color);text-decoration:none;font-size:.85rem;font-weight:500;padding:.5rem 1.2rem;border-radius:100px;transition:all .3s ease}
-.nav-item:hover,.nav-item.active{background:#fbcfe8;color:#011d17}
-.contact-btn{background:rgba(0,0,0,.5);color:#fff;border:none;padding:.9rem 2rem;border-radius:100px;font-weight:600;font-size:.85rem;cursor:pointer;transition:all .3s ease;box-shadow:none}
-.contact-btn:hover{background:rgba(0,0,0,.7);transform:translateY(-2px);box-shadow:none}
-
-.hero{height:100vh;display:flex;align-items:center;justify-content:center;padding:0 4%;padding-top:5rem}
-.hero-content{display:flex;justify-content:space-between;align-items:stretch;width:100%;max-width:100%;padding:0;height:100%;position:relative}
-.main-title,.side-title{font-family:var(--font-heading);font-size:clamp(5rem,10vw,12rem);line-height:.8;font-weight:400;text-transform:none;white-space:nowrap;color:#fff;letter-spacing:normal}
-.outline{color:var(--text-color)}
-
-.leaves-container{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:-1;transition:transform .1s ease-out}
-.leaf{position:absolute;width:60px;height:60px;pointer-events:none;z-index:-1;filter:drop-shadow(0 5px 15px rgba(0,0,0,.2))}
-.l1{top:10%;left:15%}
-.l2{top:40%;left:80%;width:140px;height:140px;opacity:.4}
-.l3{top:70%;left:75%;width:80px;height:80px}
-.l4{top:85%;left:20%;width:120px;height:120px;opacity:.3}
-
-.hero-left{display:flex;flex-direction:column;height:100%;padding:6rem 0;gap:2rem;z-index:100}
-@keyframes fadeInEntry{to{opacity:1;transform:none}}
-.description{color:var(--muted-color);font-size:1.1rem;line-height:1.6;max-width:400px}
-.primary-btn{display:flex;align-items:center;gap:1.5rem;background:rgba(0,0,0,.5);color:#fff;border:none;padding:.4rem .4rem .4rem 1.5rem;border-radius:100px;font-weight:700;cursor:pointer;width:fit-content;transition:all .3s ease;box-shadow:none}
-.primary-btn:hover{background:rgba(0,0,0,.7);transform:translateY(-3px);box-shadow:none}
-.plus-icon{background:#fbcfe8;color:#011d17;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:1.4rem;font-weight:900;line-height:1;padding-bottom:2px;border:none}
-.award-badge{display:flex;align-items:center;gap:1rem;margin-top:auto}
-.award-icon{width:48px;height:48px;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:12px;display:flex;align-items:center;justify-content:center}
-.award-text{display:flex;flex-direction:column}
-.award-title{font-size:.7rem;letter-spacing:.1em;color:var(--muted-color)}
-.award-subtitle{font-size:.85rem;font-weight:600}
-
-.berries-container{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:110;transition:transform .1s ease-out}
-.berries-container-bg{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;transition:transform .1s ease-out}
-.berry{position:absolute;width:120px;height:120px;outline:none;--progress-bar-color:transparent;filter:drop-shadow(0 10px 20px rgba(0,0,0,.3));transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.berry.no-animation{animation:none!important}
-.b1{top:25%;left:30%;width:220px;height:220px}
-.b2{top:60%;left:42%;width:100px;height:100px}
-.b3{top:30%;left:62%;width:250px;height:250px}
-.b4{top:15%;left:48%;width:140px;height:140px}
-.b5{top:75%;left:20%;width:120px;height:120px}
-.b6{top:45%;left:75%;width:180px;height:180px}
-.b7{top:15%;left:40%;width:80px;height:80px;opacity:.7}
-.b8{top:50%;left:55%;width:70px;height:70px;opacity:.6}
-.b9{top:80%;left:35%;width:75px;height:75px;opacity:.7}
-
-.hero-center{display:flex;justify-content:center;align-items:center;position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;opacity:0;animation:fadeIn 1.5s ease-out .3s forwards,float 6s ease-in-out infinite;pointer-events:none;background:radial-gradient(circle at center,rgba(16,185,129,.1) 0%,transparent 70%)}
-@keyframes fadeIn{to{opacity:1}}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
-.main-product-3d{width:80vw;height:80vh;outline:none;--progress-bar-color:transparent;--poster-color:transparent;z-index:1;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) rotate(25deg);pointer-events:none}
-.main-product-3d[camera-controls]{pointer-events:auto}
-
-.hero-right{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;text-align:right;height:100%;padding:6rem 0;z-index:100;width:450px;pointer-events:none}
-@keyframes fadeInLeft{to{opacity:1;transform:translateX(0)}}
-.product-carousel{display:flex;flex-direction:column;gap:1.5rem;align-items:flex-end;pointer-events:auto}
-.carousel-cards{display:flex;gap:1rem}
-.card{background:var(--glass-bg);border:1px solid var(--glass-border);padding:1rem;padding-top:5rem;border-radius:28px;display:flex;flex-direction:column;align-items:center;gap:1.5rem;cursor:pointer;transition:all .4s cubic-bezier(.175,.885,.32,1.275);width:135px;position:relative;backdrop-filter:blur(10px);text-align:center}
-.card:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4)}
-.card.active{border-color:#fbcfe8;border-width:1px;background:var(--glass-bg);box-shadow:none}
-.card img{width:140px;height:auto;margin-top:-8rem;filter:drop-shadow(0 20px 35px rgba(0,0,0,.5));transition:transform .5s cubic-bezier(.34,1.56,.64,1)!important;display:block;will-change:transform;pointer-events:none}
-.card:hover img{transform:translateY(-30px) rotate(-12deg) scale(1.15)!important}
-.card-info{display:flex;flex-direction:column;font-size:.7rem;width:100%;word-wrap:break-word}
-.card-info span:first-child{font-weight:600}
-.card-info span:last-child{color:var(--muted-color)}
-.carousel-nav{display:flex;gap:1rem}
-.nav-arrow{background:var(--glass-bg);border:1px solid var(--glass-border);color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .3s}
-.nav-arrow:hover{background:rgba(255,255,255,.1)}
-.side-title{align-self:flex-end;text-align:right}
-
-@keyframes shine{from{transform:translateX(-100%) rotate(45deg)}to{transform:translateX(200%) rotate(45deg)}}
-@media (max-width:1200px){.main-product-3d{width:100vw;height:60vh;top:40%}}
-@media (max-width:1200px){.hero-content{grid-template-columns:1fr;padding-top:8rem}.hero-center{order:-1}.main-title,.side-title{font-size:5rem}.hero-right{align-items:center;text-align:center}.side-title{align-self:center;text-align:center}}
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--mut:#6b7280;--ac:#4f46e5;--acx:#fff;--bd:#e3e5ee;--hl:#eef0ff;--rd:#dc2626;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141b;--card:#1c1f29;--tx:#eef0f6;--mut:#9aa0b4;--ac:#818cf8;--acx:#12141b;--bd:#2c3040;--hl:#272b44;--rd:#f87171}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:8px 0 14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:14px}
+.now{text-align:center;padding:22px 14px}
+.now .en{font-size:2rem;font-weight:700;word-break:break-word}
+.now .tj{font-size:1.3rem;color:var(--mut);margin-top:6px;word-break:break-word}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,select{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px;min-width:0}
+input{flex:1 1 140px}
+button{font:inherit;border:0;border-radius:10px;padding:10px 14px;background:var(--ac);color:var(--acx);cursor:pointer}
+button.sec{background:var(--hl);color:var(--tx)}
+button.big{width:100%;font-size:1.15rem;padding:14px;margin-top:14px}
+button.del{background:transparent;color:var(--rd);padding:6px 10px}
+label{font-size:.85rem;color:var(--mut);display:flex;flex-direction:column;gap:4px;flex:1 1 90px}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px;border-radius:10px;border-bottom:1px solid var(--bd)}
+li.on{background:var(--hl)}
+li .t{flex:1 1 120px;min-width:0;word-break:break-word}
+.rb{padding:6px 8px;font-size:.8rem}
+button.recing{background:var(--rd);color:#fff}
+li .t b{display:block}
+li .t span{color:var(--mut);font-size:.92rem}
+.empty{color:var(--mut);text-align:center;padding:16px}
+.wrap{overflow-x:auto}
 </style>
 </head>
 <body>
-<div id="bubbles-container"></div>
+<main>
+<h1>🔊 Лӯғати овозӣ</h1>
 
-<header class="header">
-  <div class="logo">
-    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M12 8V16M8 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    <span>Soda</span>
+<div class="card now">
+  <div class="en" id="curEn">—</div>
+  <div class="tj" id="curTj">Калима илова кунед ва ▶ пахш намоед</div>
+  <button class="big" id="playBtn">▶ Хондани пай дар пай</button>
+</div>
+
+<div class="card">
+  <div class="row">
+    <label>Суръат
+      <select id="rate"><option value="0.7">Оҳиста</option><option value="0.9" selected>Муқаррарӣ</option><option value="1.1">Тез</option></select>
+    </label>
+    <label>Танаффус
+      <select id="gap"><option value="800">Кӯтоҳ</option><option value="1800" selected>Миёна</option><option value="3500">Дароз</option></select>
+    </label>
+    <label>Такрори калима
+      <select id="rep"><option value="1">1 бор</option><option value="2" selected>2 бор</option><option value="3">3 бор</option></select>
+    </label>
+    <label>Охир
+      <select id="loop"><option value="1" selected>Аз нав</option><option value="0">Бас</option></select>
+    </label>
+    <label>Тоҷикӣ ҳам
+      <select id="tjv"><option value="1" selected>Хонда шавад</option><option value="0">Не</option></select>
+    </label>
+    <label style="flex-basis:100%">Овози англисӣ
+      <select id="enV"></select>
+    </label>
+    <label style="flex-basis:100%">Овози тоҷикӣ
+      <select id="tjV"></select>
+    </label>
   </div>
-  <nav class="nav glass">
-    <a href="#" class="nav-item active">Home</a>
-    <a href="#" class="nav-item">Ingredients</a>
-    <a href="#" class="nav-item">Taste</a>
-    <a href="#" class="nav-item">Eco</a>
-    <a href="#" class="nav-item">Reviews</a>
-  </nav>
-  <button class="contact-btn">Contact Us</button>
-</header>
+</div>
 
-<main class="hero">
-<div class="hero-content">
-
-  <div class="leaves-container">
-    <model-viewer class="leaf l1" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/leaves.glb" environment-image="neutral" exposure="1.0" interaction-prompt="none" camera-orbit="45deg 75deg 105%"></model-viewer>
-    <model-viewer class="leaf l2" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/leaves.glb" environment-image="neutral" exposure="1.0" interaction-prompt="none" camera-orbit="-30deg 60deg 105%"></model-viewer>
-    <model-viewer class="leaf l3" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/leaves.glb" environment-image="neutral" exposure="1.0" interaction-prompt="none" camera-orbit="120deg 85deg 105%"></model-viewer>
-    <model-viewer class="leaf l4" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/leaves.glb" environment-image="neutral" exposure="1.0" interaction-prompt="none" camera-orbit="10deg 45deg 105%"></model-viewer>
+<div class="card">
+  <div class="row">
+    <input id="en" placeholder="Англисӣ" autocomplete="off" autocapitalize="none">
+    <input id="tj" placeholder="Тоҷикӣ" autocomplete="off">
+    <button id="add">Илова</button>
   </div>
+</div>
 
-  <div class="hero-left">
-    <h1 class="main-title large-animation-1"><span class="outline">Pure</span><br>Zero</h1>
-    <p class="description">Unleash the crisp taste of zero sugar. <br>Refreshment redefined in every bubble — <br>all in one sleek design.</p>
-    <div class="cta-group">
-      <button class="primary-btn">Shop Now<span class="plus-icon">+</span></button>
-    </div>
-    <div class="award-badge">
-      <div class="award-icon">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 15L15 18L19 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 10L12 15L17 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </div>
-      <div class="award-text">
-        <span class="award-title">DESIGN AWARDS</span>
-        <span class="award-subtitle">PREMIUM BEVERAGE 2025</span>
-      </div>
-    </div>
+<div class="card">
+  <div class="row" style="justify-content:space-between;margin-bottom:6px">
+    <b id="count">Калимаҳо</b>
+    <button class="sec" id="shuffle">🔀 Омехта</button>
   </div>
-
-  <div class="berries-container-bg">
-    <model-viewer class="berry b7" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb" environment-image="neutral" exposure="1.0" interaction-prompt="none" camera-orbit="-20deg 110deg 105%"></model-viewer>
-    <model-viewer class="berry b8" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb" environment-image="neutral" exposure="1.0" interaction-prompt="none" camera-orbit="160deg 45deg 105%"></model-viewer>
-    <model-viewer class="berry b9" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb" environment-image="neutral" exposure="1.0" interaction-prompt="none" camera-orbit="45deg 20deg 105%"></model-viewer>
-  </div>
-
-  <div class="hero-center">
-    <model-viewer id="product-model" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/deit_soda2.glb" alt="Diet Soda 3D Model" camera-controls disable-zoom shadow-intensity="0" environment-image="neutral" exposure="1.5" interaction-prompt="none" camera-orbit="0deg 90deg 380%" field-of-view="30deg" class="main-product-3d"></model-viewer>
-  </div>
-
-  <div class="berries-container">
-    <model-viewer class="berry b1" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb" environment-image="neutral" exposure="1.2" interaction-prompt="none" camera-orbit="45deg 120deg 105%"></model-viewer>
-    <model-viewer class="berry b2" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb" environment-image="neutral" exposure="1.2" interaction-prompt="none" camera-orbit="-120deg 45deg 105%"></model-viewer>
-    <model-viewer class="berry b3" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb" environment-image="neutral" exposure="1.2" interaction-prompt="none" camera-orbit="200deg 90deg 105%"></model-viewer>
-    <model-viewer class="berry b4" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb" environment-image="neutral" exposure="1.2" interaction-prompt="none" camera-orbit="10deg 20deg 105%"></model-viewer>
-    <model-viewer class="berry b5" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb" environment-image="neutral" exposure="1.2" interaction-prompt="none" camera-orbit="-45deg 160deg 105%"></model-viewer>
-    <model-viewer class="berry b6" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb" environment-image="neutral" exposure="1.2" interaction-prompt="none" camera-orbit="80deg 75deg 105%"></model-viewer>
-  </div>
-
-  <div class="hero-right">
-    <div class="product-carousel">
-      <div class="carousel-cards">
-        <div class="card active" data-flavor="classic">
-          <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/Green%20Soda.png" alt="Diet Classic">
-          <div class="card-info"><span>Diet Classic</span><span>$2.99</span></div>
-        </div>
-        <div class="card" data-flavor="blue">
-          <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/Blue%20Soda.png" alt="Zero Lime" style="filter: brightness(0.7);">
-          <div class="card-info"><span>Zero Lime</span><span>$2.99</span></div>
-        </div>
-      </div>
-      <div class="carousel-nav">
-        <button class="nav-arrow">←</button>
-        <button class="nav-arrow">→</button>
-      </div>
-    </div>
-    <h2 class="side-title large-animation-1"><span class="outline">Refreshingly</span><br>Clean</h2>
-  </div>
-
+  <ul id="list"></ul>
 </div>
 </main>
 
-<svg style="position:absolute;width:0;height:0;opacity:0;pointer-events:none;">
-  <filter id="frosted">
-    <feTurbulence type="fractalNoise" baseFrequency="0.0125" numOctaves="3" result="noise"/>
-    <feDisplacementMap in="SourceGraphic" in2="noise" scale="80" xChannelSelector="R" yChannelSelector="G"/>
-  </filter>
-</svg>
-<div style="display:none;">
-  <model-viewer src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/blueberry.glb"></model-viewer>
-  <model-viewer src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb"></model-viewer>
-</div>
-
 <script>
-const modelViewer = document.querySelector('#product-model');
-const berriesFG = document.querySelector('.berries-container');
-const berriesBG = document.querySelector('.berries-container-bg');
-const leavesBG = document.querySelector('.leaves-container');
-const allBerries = document.querySelectorAll('.berry');
-const cards = document.querySelectorAll('.card');
-let isSwitching = false;
-let switchSpin = 0;
-let blueTexture = null;
-let greenTexture = null;
-
-// Preload textures & Warm up shaders
-modelViewer.addEventListener('load', async () => {
-    try {
-        blueTexture = await modelViewer.createTexture('https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/blue%20base%20color.jpg');
-        greenTexture = await modelViewer.createTexture('https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/green%20base%20color.jpg');
-
-        if (modelViewer.model) {
-            const material = modelViewer.model.materials[0];
-            if (material && material.pbrMetallicRoughness.baseColorTexture) {
-                material.pbrMetallicRoughness.baseColorTexture.setTexture(blueTexture);
-                await new Promise(r => requestAnimationFrame(r));
-                material.pbrMetallicRoughness.baseColorTexture.setTexture(greenTexture);
-            }
-        }
-    } catch (e) { console.error("Texture preload failed", e); }
-});
-
-cards.forEach(card => {
-    card.addEventListener('click', () => {
-        if (isSwitching) return;
-        cards.forEach(c => c.classList.remove('active'));
-        card.classList.add('active');
-        const flavor = card.dataset.flavor;
-        switchFlavor(flavor);
-    });
-});
-
-async function switchFlavor(flavor) {
-    if (isSwitching) return;
-    isSwitching = true;
-    const body = document.body;
-    const berries = document.querySelectorAll('.berry');
-    const heroCenter = document.querySelector('.hero-center');
-
-    // 1. Background Animation
-    const targetColors = flavor === 'blue' ?
-        { inner: '#0b4f8a', mid: '#04294e', outer: '#010c14' } :
-        { inner: '#0b8a78', mid: '#044e3b', outer: '#011411' };
-
-    gsap.to(body, {
-        '--bg-inner': targetColors.inner,
-        '--bg-mid': targetColors.mid,
-        '--bg-outer': targetColors.outer,
-        duration: 1.5,
-        ease: 'power2.inOut'
-    });
-
-    // 2. Can Spin Animation (Simple 360 spin + blur with back settle)
-    const spinObj = { val: 0, blur: 0 };
-    gsap.to(spinObj, {
-        val: 360,
-        blur: 15,
-        duration: 0.6,
-        ease: "power2.in",
-        onUpdate: () => {
-            switchSpin = spinObj.val;
-            modelViewer.style.filter = `blur(${spinObj.blur}px)`;
-        },
-        onComplete: async () => {
-            // SWAP at peak
-            if (flavor === 'blue') {
-                body.classList.add('blue-theme');
-                if (modelViewer.model && blueTexture) {
-                    modelViewer.model.materials.forEach(material => {
-                        if (material.pbrMetallicRoughness.baseColorTexture) {
-                            material.pbrMetallicRoughness.baseColorTexture.setTexture(blueTexture);
-                        }
-                    });
-                }
-            } else {
-                body.classList.remove('blue-theme');
-                if (modelViewer.model && greenTexture) {
-                    modelViewer.model.materials.forEach(material => {
-                        if (material.pbrMetallicRoughness.baseColorTexture) {
-                            material.pbrMetallicRoughness.baseColorTexture.setTexture(greenTexture);
-                        }
-                    });
-                }
-            }
-
-            gsap.to(spinObj, {
-                val: 720,
-                blur: 0,
-                duration: 1.5,
-                ease: "back.out(0.7)",
-                onUpdate: () => {
-                    switchSpin = spinObj.val;
-                    modelViewer.style.filter = `blur(${spinObj.blur}px)`;
-                },
-                onComplete: () => {
-                    switchSpin = 0;
-                    modelViewer.style.filter = 'none';
-                }
-            });
-        }
-    });
-
-    // 3. Berries "Hide & Reveal" with Dynamic Positioning
-    let completedBerries = 0;
-    berries.forEach((berry, i) => {
-        const bW = berry.offsetWidth / 2;
-        const bH = berry.offsetHeight / 2;
-        const centerX = (window.innerWidth / 2 - berry.offsetLeft - bW);
-        const centerY = (window.innerHeight / 2 - berry.offsetTop - bH);
-
-        const startAngle = parseFloat(berry.dataset.angle) || 0;
-        const currentBaseX = parseFloat(berry.dataset.baseX) || 0;
-        const currentBaseY = parseFloat(berry.dataset.baseY) || 0;
-
-        const nextBaseX = (Math.random() - 0.5) * 200;
-        const nextBaseY = (Math.random() - 0.5) * 200;
-
-        gsap.set(berry, {
-            rotation: startAngle,
-            x: currentBaseX,
-            y: currentBaseY
-        });
-
-        const berryTl = gsap.timeline();
-
-        berryTl.to(berry, {
-            x: centerX,
-            y: centerY,
-            rotation: startAngle + 45,
-            scale: 0.1,
-            opacity: 0,
-            duration: 0.5,
-            ease: "power2.in",
-            onComplete: () => {
-                berry.src = flavor === 'blue' ? 'https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/blueberry.glb' : 'https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb';
-                heroCenter.style.zIndex = 50;
-            }
-        })
-        .to(berry, {
-            duration: 0.3
-        })
-        .to(berry, {
-            onStart: () => {
-                heroCenter.style.zIndex = 1;
-            },
-            x: nextBaseX,
-            y: nextBaseY,
-            rotation: startAngle + 90,
-            scale: 1,
-            opacity: 1,
-            duration: 0.9,
-            ease: "back.out(1.5)",
-            onComplete: () => {
-                berry.dataset.angle = startAngle + 90;
-                berry.dataset.baseX = nextBaseX;
-                berry.dataset.baseY = nextBaseY;
-                berry.dataset.rx = 0;
-                berry.dataset.ry = 0;
-
-                completedBerries++;
-                if (completedBerries === berries.length) {
-                    isSwitching = false;
-                }
-            }
-        });
-    });
+var words=[],idx=0,runId=0,playing=false,lock=null;
+var $=function(i){return document.getElementById(i)};
+function nid(){return 'w'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function load(){try{var s=localStorage.getItem('lugat-words');if(s)words=JSON.parse(s)||[]}catch(e){}words.forEach(function(w){if(!w.id)w.id=nid()})}
+function save(){try{localStorage.setItem('lugat-words',JSON.stringify(words))}catch(e){}}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function render(){
+  $('count').textContent='Калимаҳо: '+words.length;
+  var ul=$('list');
+  if(!words.length){ul.innerHTML='<div class="empty">Ҳоло калима нест</div>';return}
+  ul.innerHTML=words.map(function(w,i){
+    return '<li id="w'+i+'" class="'+(playing&&i===idx?'on':'')+'"><button class="sec" data-s="'+i+'">🔊</button>'+
+    '<div class="t"><b>'+esc(w.en)+'</b><span>'+esc(w.tj)+'</span></div>'+rb(w,i,'en')+rb(w,i,'tj')+
+    '<button class="del" data-d="'+i+'">✕</button></li>';
+  }).join('');
 }
-
-// Track berry states for smoothing
-allBerries.forEach(b => {
-    b.dataset.rx = 0; b.dataset.ry = 0; b.dataset.angle = Math.random() * 360;
-    b.dataset.baseX = 0; b.dataset.baseY = 0;
-    b.dataset.targetRx = 0; b.dataset.targetRy = 0;
-});
-
-let mouse = { x: 0, y: 0, px: 0, py: 0 };
-let currentMouse = { x: 0, y: 0 };
-
-window.addEventListener('mousemove', (e) => {
-    mouse.x = (e.clientX / window.innerWidth) - 0.5;
-    mouse.y = (e.clientY / window.innerHeight) - 0.5;
-    mouse.px = e.clientX;
-    mouse.py = e.clientY;
-});
-
-function animate() {
-    const time = Date.now() * 0.001;
-    currentMouse.x += (mouse.x - currentMouse.x) * 0.05;
-    currentMouse.y += (mouse.y - currentMouse.y) * 0.05;
-
-    // Tilt the product can + add switch spin
-    modelViewer.cameraOrbit = `${(currentMouse.x * 40) + switchSpin}deg ${90 + (currentMouse.y * 20)}deg 380%`;
-
-    // Update parallax containers - Always
-    berriesFG.style.transform = `translate(${currentMouse.x * 60}px, ${currentMouse.y * 60}px)`;
-    berriesBG.style.transform = `translate(${currentMouse.x * -30}px, ${currentMouse.y * -30}px)`;
-    leavesBG.style.transform = `translate(${currentMouse.x * -15}px, ${currentMouse.y * -15}px)`;
-
-    // Update each berry with its own smoothing and float - ONLY IF NOT SWITCHING
-    if (!isSwitching) {
-        allBerries.forEach((berry, i) => {
-            const berryRect = berry.getBoundingClientRect();
-            const berryX = berryRect.left + berryRect.width / 2;
-            const berryY = berryRect.top + berryRect.height / 2;
-
-            const diffX = mouse.px - berryX;
-            const diffY = mouse.py - berryY;
-            const distance = Math.sqrt(diffX * diffX + diffY * diffY);
-
-            let targetRx = 0, targetRy = 0, speedMult = 1;
-
-            if (distance < 400) {
-                const force = (400 - distance) / 400;
-                targetRx = (diffX / distance) * force * -80;
-                targetRy = (diffY / distance) * force * -80;
-                speedMult = 1 + force * 5;
-            }
-
-            let rx = parseFloat(berry.dataset.rx) || 0;
-            let ry = parseFloat(berry.dataset.ry) || 0;
-            let angle = parseFloat(berry.dataset.angle) || 0;
-            let baseX = parseFloat(berry.dataset.baseX) || 0;
-            let baseY = parseFloat(berry.dataset.baseY) || 0;
-
-            rx += (targetRx - rx) * 0.1;
-            ry += (targetRy - ry) * 0.1;
-            angle += 0.2 * speedMult;
-
-            berry.dataset.rx = rx;
-            berry.dataset.ry = ry;
-            berry.dataset.angle = angle;
-
-            // Floating effect
-            const dur = [5, 7, 6, 8, 5.5, 6.5, 9, 11, 10][i % 9];
-            const phase = (time + i * 0.7) * (Math.PI * 2 / dur);
-            const floatY = Math.sin(phase) * 15;
-            const floatAngle = Math.cos(phase) * 6;
-
-            berry.style.transform = `translate(calc(${rx + baseX}px), calc(${ry + baseY}px + ${floatY}px)) rotate(calc(${angle}deg + ${floatAngle}deg))`;
-        });
+function pickVoice(p){var v=speechSynthesis.getVoices();for(var i=0;i<v.length;i++){if(v[i].lang.toLowerCase().indexOf(p)===0)return v[i]}return null}
+function findVoice(n){var v=speechSynthesis.getVoices();for(var i=0;i<v.length;i++){if(v[i].name===n)return v[i]}return null}
+function tjLang(){var v=findVoice($('tjV').value);return v?v.lang:(pickVoice('tg')?'tg-TJ':'ru-RU')}
+function score(v,pref){var s=0;if(/natural|neural|enhanced|premium|google|samsung|siri|online/i.test(v.name))s+=2;if(pref&&v.lang.replace('_','-')===pref)s+=3;return s}
+function isTg(v){return v.lang.toLowerCase().indexOf('tg')===0}
+function fill(id,list,key){
+  var sel=$(id),saved='';try{saved=localStorage.getItem(key)||''}catch(e){}
+  sel.innerHTML=list.length?list.map(function(v){return '<option value="'+esc(v.name)+'">'+esc(v.name)+' ('+v.lang+')</option>'}).join(''):'<option value="">—</option>';
+  if(saved&&list.some(function(v){return v.name===saved}))sel.value=saved;
+}
+function fillVoices(){
+  if(!('speechSynthesis' in window))return;
+  var all=speechSynthesis.getVoices();if(!all.length)return;
+  var en=all.filter(function(v){return v.lang.toLowerCase().indexOf('en')===0}).sort(function(a,b){return score(b,'en-US')-score(a,'en-US')});
+  var tj=all.filter(function(v){var l=v.lang.toLowerCase();return l.indexOf('tg')===0||l.indexOf('ru')===0}).sort(function(a,b){return ((isTg(b)?10:0)+score(b))-((isTg(a)?10:0)+score(a))});
+  fill('enV',en,'lugat-env');fill('tjV',tj,'lugat-tjv');
+}
+function speak(t,rate,lang){
+  var isTj=!!lang;lang=lang||'en-US';
+  return new Promise(function(res){
+    try{
+      var u=new SpeechSynthesisUtterance(t);u.lang=lang;u.rate=rate;
+      var v=findVoice(isTj?$('tjV').value:$('enV').value)||pickVoice(lang.slice(0,2));if(v){u.voice=v;u.lang=v.lang}
+      u.onend=res;u.onerror=res;speechSynthesis.speak(u);
+    }catch(e){res()}
+  });
+}
+var db=null,has={},curAudio=null,curRes=null,rec=null,recKey=null;
+function openDB(){return new Promise(function(res){try{var r=indexedDB.open('lugat-audio',1);r.onupgradeneeded=function(){r.result.createObjectStore('a')};r.onsuccess=function(){db=r.result;res()};r.onerror=function(){res()}}catch(e){res()}})}
+function listKeys(){return new Promise(function(res){if(!db)return res();try{var q=db.transaction('a').objectStore('a').getAllKeys();q.onsuccess=function(){(q.result||[]).forEach(function(k){has[k]=1});res()};q.onerror=function(){res()}}catch(e){res()}})}
+function putAud(k,b){return new Promise(function(res){if(!db)return res();try{var t=db.transaction('a','readwrite');t.objectStore('a').put(b,k);t.oncomplete=res;t.onerror=res}catch(e){res()}})}
+function getAud(k){return new Promise(function(res){if(!db)return res(null);try{var q=db.transaction('a').objectStore('a').get(k);q.onsuccess=function(){res(q.result||null)};q.onerror=function(){res(null)}}catch(e){res(null)}})}
+function delAud(k){delete has[k];if(!db)return;try{db.transaction('a','readwrite').objectStore('a').delete(k)}catch(e){}}
+function stopAudio(){if(curAudio){try{curAudio.pause()}catch(e){}curAudio=null}if(curRes){var r=curRes;curRes=null;r()}}
+function playAud(k){return getAud(k).then(function(b){if(!b)return false;return new Promise(function(res){var a=new Audio(URL.createObjectURL(b));curAudio=a;curRes=function(){res(true)};a.onended=function(){curRes=null;res(true)};a.onerror=function(){curRes=null;res(false)};var p=a.play();if(p&&p.catch)p.catch(function(){curRes=null;res(false)})})})}
+async function say(w,f,rate){var k=w.id+f;if(has[k]){var ok=await playAud(k);if(ok)return}if(f==='en')return speak(w.en,rate);return speak(w.tj,rate,tjLang())}
+function rb(w,i,f){var k=w.id+f,on=recKey===k;return '<button class="sec rb'+(on?' recing':'')+'" data-r="'+i+':'+f+'">'+(on?'⏹':(has[k]?'✓':'🎙'))+' '+(f==='en'?'EN':'TJ')+'</button>'}
+async function toggleRec(i,f){
+  if(rec){rec.stop();return}
+  var st;
+  try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){alert('Дастрасӣ ба микрофон иҷозат дода нашуд.');return}
+  var chunks=[],k=words[i].id+f,mr=new MediaRecorder(st);rec=mr;recKey=k;
+  mr.ondataavailable=function(e){chunks.push(e.data)};
+  mr.onstop=async function(){st.getTracks().forEach(function(t){t.stop()});var b=new Blob(chunks,{type:mr.mimeType});rec=null;recKey=null;if(b.size){await putAud(k,b);has[k]=1}render()};
+  mr.start();render();
+}
+function sleep(ms,tok){
+  return new Promise(function(res){
+    var t=Date.now();
+    (function w(){if(tok!==runId||Date.now()-t>=ms)return res();setTimeout(w,100)})();
+  });
+}
+function show(i){
+  var w=words[i];if(!w)return;
+  $('curEn').textContent=w.en;$('curTj').textContent=w.tj;
+  render();
+  var el=$('w'+i);if(el&&el.scrollIntoView)el.scrollIntoView({block:'nearest'});
+}
+async function play(){
+  if(!words.length)return;
+  if(!('speechSynthesis' in window)){alert('Браузери шумо хондани овозро дастгирӣ намекунад.');return}
+  var tok=++runId;playing=true;$('playBtn').textContent='⏸ Таваққуф';
+  try{if(navigator.wakeLock)lock=await navigator.wakeLock.request('screen')}catch(e){}
+  while(tok===runId&&words.length){
+    if(idx>=words.length){
+      if($('loop').value==='1')idx=0;else break;
     }
-
-    // Update leaves with float - ALWAYS
-    document.querySelectorAll('.leaf').forEach((leaf, i) => {
-        const dur = 10 + i * 2;
-        const phase = (time + i * 1.2) * (Math.PI * 2 / dur);
-        const floatY = Math.sin(phase) * 20;
-        const floatX = Math.cos(phase * 0.5) * 15;
-        const floatAngle = Math.sin(phase * 0.3) * 15;
-        leaf.style.transform = `translate(${floatX}px, ${floatY}px) rotate(${floatAngle}deg)`;
-    });
-
-    requestAnimationFrame(animate);
+    show(idx);
+    var reps=parseInt($('rep').value,10),rate=parseFloat($('rate').value),gap=parseInt($('gap').value,10);
+    for(var r=0;r<reps&&tok===runId;r++){
+      await say(words[idx],'en',rate);
+      if(tok!==runId)break;
+      if($('tjv').value==='1'){await sleep(500,tok);await say(words[idx],'tj',rate)}
+      await sleep(gap*0.6,tok);
+    }
+    if(tok!==runId)break;
+    await sleep(gap,tok);
+    idx++;
+  }
+  if(tok===runId)stop();
 }
-
-animate();
-
-// Bubbles Generator using bubble.png
-const bubblesContainer = document.getElementById('bubbles-container');
-function createBubble() {
-    if (!bubblesContainer) return;
-    const bubble = document.createElement('img');
-    bubble.src = 'https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/bubble.png';
-    bubble.className = 'bubble-img';
-    const size = Math.random() * 20 + 10 + 'px';
-    bubble.style.width = size;
-    bubble.style.height = 'auto';
-    bubble.style.left = Math.random() * 100 + '%';
-    bubble.style.bottom = '-50px';
-    bubble.style.opacity = Math.random() * 0.4 + 0.2;
-
-    const duration = Math.random() * 6 + 4;
-    bubble.style.animation = `floatUpImg ${duration}s linear forwards`;
-
-    bubblesContainer.appendChild(bubble);
-    setTimeout(() => bubble.remove(), duration * 1000);
+function stop(){
+  runId++;playing=false;stopAudio();
+  try{speechSynthesis.cancel()}catch(e){}
+  try{if(lock){lock.release();lock=null}}catch(e){}
+  $('playBtn').textContent='▶ Хондани пай дар пай';
+  render();
 }
-setInterval(createBubble, 400);
+$('playBtn').onclick=function(){playing?stop():play()};
+$('add').onclick=function(){
+  var e=$('en').value.trim(),t=$('tj').value.trim();
+  if(!e||!t)return;
+  words.push({id:nid(),en:e,tj:t});save();
+  $('en').value='';$('tj').value='';$('en').focus();render();
+};
+$('tj').addEventListener('keydown',function(ev){if(ev.key==='Enter')$('add').click()});
+$('en').addEventListener('keydown',function(ev){if(ev.key==='Enter')$('tj').focus()});
+$('list').onclick=function(ev){
+  var b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.r){var p=b.dataset.r.split(':');toggleRec(+p[0],p[1]);return}
+  if(b.dataset.d!==undefined){
+    var dw=words.splice(+b.dataset.d,1)[0];if(dw){delAud(dw.id+'en');delAud(dw.id+'tj')}save();
+    if(idx>=words.length)idx=0;render();
+  }else if(b.dataset.s!==undefined){
+    try{speechSynthesis.cancel()}catch(e){}
+    stopAudio();
+    var sw=words[+b.dataset.s],sr=parseFloat($('rate').value);
+    say(sw,'en',sr).then(function(){if($('tjv').value==='1')return say(sw,'tj',sr)});
+  }
+};
+$('shuffle').onclick=function(){
+  for(var i=words.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=words[i];words[i]=words[j];words[j]=t}
+  idx=0;save();render();
+};
+$('enV').onchange=function(){try{localStorage.setItem('lugat-env',this.value)}catch(e){}try{speechSynthesis.cancel()}catch(e){}speak('Hello, how are you today?',0.9)};
+$('tjV').onchange=function(){try{localStorage.setItem('lugat-tjv',this.value)}catch(e){}try{speechSynthesis.cancel()}catch(e){}speak('Салом, ту чӣ хел?',0.9,tjLang())};
+if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=fillVoices;fillVoices()}
+load();render();openDB().then(listKeys).then(render);
 </script>
 </body>
 </html>
